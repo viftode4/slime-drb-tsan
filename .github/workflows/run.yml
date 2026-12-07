@@ -1,0 +1,14 @@
+name: drb
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq clang-15 libomp-15-dev && sudo ln -sf /usr/bin/clang-15 /usr/local/bin/clang
+      - run: git clone --depth 1 https://github.com/LLNL/dataracebench
+      - run: bash run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: out, path: out.csv}
